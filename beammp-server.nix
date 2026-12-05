@@ -295,8 +295,9 @@ in {
           cp -n --no-preserve=mode,ownership ${beamcomp.serverDir}/*.lua Resources/Server/BeamComp/ 2>/dev/null || true
           cp -n --no-preserve=mode,ownership ${beamcomp.serverDir}/COMMANDS.md ${beamcomp.serverDir}/README.md Resources/Server/BeamComp/ 2>/dev/null || true
           ${lib.concatMapStrings (f: ''
-            cp -n --no-preserve=mode,ownership ${beamcomp.serverDir}/${f} Resources/Server/BeamComp/${f} 2>/dev/null || true
-          '') beamcomp.stateFiles}
+              cp -n --no-preserve=mode,ownership ${beamcomp.serverDir}/${f} Resources/Server/BeamComp/${f} 2>/dev/null || true
+            '')
+            beamcomp.stateFiles}
           chown -R beammp:beammp Resources/Server/BeamComp Resources/Client/BeamComp.zip 2>/dev/null || true
         ''}
       '';

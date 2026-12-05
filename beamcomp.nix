@@ -2,8 +2,7 @@
   pkgs,
   lib,
   version,
-}:
-let
+}: let
   # The release tag is "v0.10.0" but the asset drops the leading "v":
   # BeamComp-0.10.0.zip. Getting this wrong fails at build time with a 404.
   assetVersion = lib.removePrefix "v" version;
