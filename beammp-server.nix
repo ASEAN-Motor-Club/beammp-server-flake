@@ -287,13 +287,14 @@ in {
         ''}
         ${lib.optionalString cfg.enableBeamComp ''
           # BeamComp: client mod BeamMP hands to players, plus the server-side
-          # racing plugin. config/grids/presets are club state and are seeded
-          # exactly once (-n): BeamComp's own update notes require them to
-          # survive updates and restarts.
+          # racing plugin. The plugin CODE (lua + docs) is overwritten on every
+          # start so a version bump actually reaches the server; only the club
+          # state files below are seeded once (-n), because BeamComp's own
+          # update notes require config/grids/presets/carlists to survive.
           mkdir -p Resources/Client Resources/Server/BeamComp
           cp --no-preserve=mode,ownership ${beamcomp.clientZip} Resources/Client/BeamComp.zip
-          cp -n --no-preserve=mode,ownership ${beamcomp.serverDir}/*.lua Resources/Server/BeamComp/ 2>/dev/null || true
-          cp -n --no-preserve=mode,ownership ${beamcomp.serverDir}/COMMANDS.md ${beamcomp.serverDir}/README.md Resources/Server/BeamComp/ 2>/dev/null || true
+          cp --no-preserve=mode,ownership ${beamcomp.serverDir}/*.lua Resources/Server/BeamComp/ 2>/dev/null || true
+          cp --no-preserve=mode,ownership ${beamcomp.serverDir}/COMMANDS.md ${beamcomp.serverDir}/README.md Resources/Server/BeamComp/ 2>/dev/null || true
           ${lib.concatMapStrings (f: ''
               cp -n --no-preserve=mode,ownership ${beamcomp.serverDir}/${f} Resources/Server/BeamComp/${f} 2>/dev/null || true
             '')
